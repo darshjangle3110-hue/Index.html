@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mansi 💖 Darshhh Love Quiz</title>
+<style>
+    body{
+        margin:0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(to bottom, #ffc0cb, #ffe4e1);
+        overflow:hidden;
+        text-align:center;
+    }
+
+    h1{
+        color:#ff1493;
+        margin-top:20px;
+    }
+
+    #quiz-box{
+        background:white;
+        width:80%;
+        max-width:600px;
+        margin:40px auto;
+        padding:20px;
+        border-radius:20px;
+        box-shadow:0 0 15px rgba(0,0,0,0.2);
+        position:relative;
+        z-index:2;
+    }
+
+    #question{
+        font-size:22px;
+        color:#ff1493;
+        margin-bottom:20px;
+    }
+
+    button{
+        padding:12px 25px;
+        font-size:18px;
+        border:none;
+        border-radius:25px;
+        cursor:pointer;
+        margin:10px;
+    }
+
+    #yesBtn{
+        background:#ff69b4;
+        color:white;
+    }
+
+    #noBtn{
+        background:#ffb6c1;
+        color:#333;
+        position:relative;
+    }
+
+    #popup{
+        position:fixed;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        background:#fff0f5;
+        padding:20px;
+        border-radius:15px;
+        display:none;
+        z-index:5;
+        color:#ff1493;
+        font-size:18px;
+        box-shadow:0 0 10px rgba(0,0,0,0.3);
+    }
+
+    /* Floating hearts */
+    .heart{
+        position:fixed;
+        bottom:-20px;
+        font-size:20px;
+        animation: floatUp 8s linear infinite;
+        opacity:0.7;
+        z-index:1;
+    }
+
+    @keyframes floatUp{
+        0%{transform:translateY(0);}
+        100%{transform:translateY(-100vh);}
+    }
+
+    /* Final Note */
+    #final-note{
+        display:none;
+        background:white;
+        padding:30px;
+        border-radius:20px;
+        width:80%;
+        max-width:600px;
+        margin:50px auto;
+        color:#ff1493;
+        box-shadow:0 0 15px rgba(0,0,0,0.3);
+    }
+
+</style>
+</head>
+<body>
+
+<h1>🌸 Mansi & Darshhh Love Quiz 🌸</h1>
+
+<div id="quiz-box">
+    <div id="question"></div>
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😒</button>
+</div>
+
+<div id="popup"></div>
+
+<div id="final-note">
+<h2>💌 A Note for Mansi 💌</h2>
+<p>
+Mansi,  
+You are dramatic, naughty, sleepy, foodie, and sometimes angry…  
+but you are also the most caring, loving, and beautiful heart I know.  
+
+Every smile of yours makes my world brighter,  
+every little fight reminds me how much I care,  
+and every moment with you feels special.  
+
+Thank you for being you.  
+Thank you for loving me the way you do.  
+
+With lots of love,  
+from your  
+<b>silly little potato 🥔💖 (Darshhh)</b>
+</p>
+<button id="endBtn">YES, I’M YOUR POTATO’S FOREVER 💕</button>
+</div>
+
+<!-- Cute Funny Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let questions = [
+    // Darshhh Edition (1–10)
+    "Is Darshhh Mansi’s favorite person to annoy? 😏",
+    "Does Darshhh make Mansi smile randomly? 😊",
+    "Is Darshhh lucky to have Mansi? 💖",
+    "Would Mansi choose Darshhh over free pizza? 🍕",
+    "Is Darshhh the cutest potato ever? 🥔",
+    "Does Darshhh think about Mansi all the time? 💭",
+    "Is Darshhh Mansi’s forever person? ♾️",
+    "Can Darshhh make Mansi laugh even when she’s angry? 😆",
+    "Is Darshhh proud to be Mansi’s silly potato? 🥔💗",
+    "Is Darshhh totally in love with Mansi? 😍",
+
+    // Mansi Edition (11–20)
+    "Is Mansi dramatic but adorable? 🎭💖",
+    "Does Mansi get angry fast but melt quickly? 😤➡️🥰",
+    "Is Mansi a foodie queen? 🍕🍫👑",
+    "Is sleeping Mansi’s superpower? 😴✨",
+    "Is shopping Mansi’s cardio? 🛍️😂",
+    "Is Mansi naughty but the most caring girl? 😏❤️",
+    "Does Mansi deserve unlimited love? ♾️💗",
+    "Is Mansi Darshhh’s favorite human? 🫶",
+    "Can Mansi make any moment special? ✨",
+    "Is Mansi perfect just the way she is? 🌸"
+];
+
+let index = 0;
+let noClicks = 0;
+
+const questionEl = document.getElementById("question");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const popup = document.getElementById("popup");
+const quizBox = document.getElementById("quiz-box");
+const finalNote = document.getElementById("final-note");
+const music = document.getElementById("bgMusic");
+
+questionEl.innerHTML = questions[index];
+
+// Play music after first click
+document.body.addEventListener("click", () => {
+    music.play();
+},{once:true});
+
+yesBtn.onclick = () => {
+    popup.innerHTML = "I knew it 😌💖";
+    popup.style.display = "block";
+    setTimeout(() => {
+        popup.style.display = "none";
+        index++;
+        noClicks = 0;
+        if(index < questions.length){
+            questionEl.innerHTML = questions[index];
+            yesBtn.innerHTML = "YES 💖";
+            noBtn.innerHTML = "NO 😒";
+        }else{
+            quizBox.style.display = "none";
+            finalNote.style.display = "block";
+        }
+    }, 1200);
+};
+
+noBtn.onclick = () => {
+    noClicks++;
+    if(noClicks < 3){
+        let x = Math.random() * 200 - 100;
+        let y = Math.random() * 200 - 100;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }else{
+        noBtn.innerHTML = "YES 💖";
+        yesBtn.innerHTML = "YES 💖";
+    }
+};
+
+// Floating Hearts Generator
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = Math.random()*20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); }, 8000);
+}
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
